@@ -1,0 +1,21 @@
+name: Package WordPress theme
+on:
+  push:
+    paths:
+      - 'nextrank-digital-theme/**'
+      - '.github/workflows/package-wordpress-theme.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Create theme ZIP
+        run: cd nextrank-digital-theme && zip -r ../nextrank-digital-theme.zip . -x 'README.md'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nextrank-digital-theme
+          path: nextrank-digital-theme.zip
+          retention-days: 30
