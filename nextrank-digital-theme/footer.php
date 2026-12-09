@@ -1,0 +1,1 @@
+<footer class="nr-footer"><div class="nr-wrap nr-footer-inner"><div><strong>NextRank Digital</strong><br><span>Build smarter. Rank higher.</span></div><div>© <?php echo esc_html(date('Y')); ?> NextRank Digital. All rights reserved.</div></div></footer><?php wp_footer(); ?></body></html>
