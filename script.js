@@ -1,14 +1,1 @@
-const menuToggle = document.getElementById("menuToggle");
-const nav = document.getElementById("nav");
-if (menuToggle && nav) {
-  menuToggle.addEventListener("click", () => {
-    const isOpen = nav.classList.toggle("open");
-    menuToggle.setAttribute("aria-expanded", String(isOpen));
-  });
-  nav.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
-    nav.classList.remove("open");
-    menuToggle.setAttribute("aria-expanded", "false");
-  }));
-}
-const year = document.getElementById("year");
-if (year) year.textContent = new Date().getFullYear();
+const menuToggle=document.getElementById("menuToggle"),nav=document.getElementById("nav");if(menuToggle&&nav){menuToggle.addEventListener("click",()=>nav.classList.toggle("open"));nav.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>nav.classList.remove("open")));}const year=document.getElementById("year");if(year)year.textContent=new Date().getFullYear();const title=document.getElementById("siteTitle"),desc=document.getElementById("siteText"),color=document.getElementById("siteColor");function updatePreview(){const t=document.getElementById("outTitle"),d=document.getElementById("outText"),p=document.getElementById("livepreview");if(t&&title)t.textContent=title.value||"Your headline";if(d&&desc)d.textContent=desc.value||"Your description";if(p&&color)p.style.borderTopColor=color.value;}[title,desc,color].forEach(x=>x&&x.addEventListener("input",updatePreview));document.querySelectorAll("[data-template]").forEach(b=>b.addEventListener("click",()=>{if(title)title.value=b.dataset.template+" — make your next idea real.";if(desc)desc.value="Welcome to "+b.dataset.template+". Tell your story and share what you do.";updatePreview();document.getElementById("workspace").scrollIntoView({behavior:"smooth"});}));const check=document.getElementById("checkSeo");if(check)check.addEventListener("click",()=>{const t=document.getElementById("metaTitle").value.trim(),d=document.getElementById("metaDesc").value.trim(),h=document.getElementById("mainHeading").value.trim(),u=document.getElementById("pageUrl").value.trim();const items=[["Page URL",u,/^https?:\/\//i.test(u)],["SEO title",t,t.length>=30&&t.length<=60],["Meta description",d,d.length>=70&&d.length<=160],["Main heading (H1)",h,h.length>0]];const score=items.filter(x=>x[2]).length;document.getElementById("seoResult").innerHTML="<b>"+score+"/4 basics completed</b><ul>"+items.map(x=>"<li>"+(x[2]?"✓":"○")+" "+x[0]+(x[2]?" — looks filled in":" — add or review this")+"</li>").join("")+"</ul><small>This is a basic input checklist, not a live SEO audit or ranking report.</small>";});
